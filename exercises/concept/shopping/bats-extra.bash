@@ -55,7 +55,8 @@ batslib_is_caller() {
 
 batslib_err() {
   { if (( $# > 0 )); then
-      echo "$@"
+      local IFS=' '
+      printf '%s\n' "$*"
     else
       cat -
     fi
