@@ -62,6 +62,8 @@ batslib_err() {
   } >&2
 }
 
+# Counts a final nonempty line even when the input ends without a newline.
+# Example: batslib_count_lines $'first\nsecond'  # prints 2
 batslib_count_lines() {
   local -i n_lines=0
   local line
