@@ -6,7 +6,7 @@
 `jq` is a dynamically-typed functional programming language.
 All values are immutable.
 
-`jq` programs are composed of pipelines of "filters": each filter takes a single item as input, acts on it, and outputs zero or more transformed elements.
+`jq` programs are composed of pipelines of "filters": each filter takes a single item as input, acts on it, and outputs zero or more values. A "filter" can also be called an "expression"..
 A "filter" can also be called an "expression".
 
 The output(s) of an expression can be passed to another using the `|` operator.
