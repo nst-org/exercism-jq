@@ -321,6 +321,10 @@ assert_line() {
   fi
 }
 
+# Compare command output with expected text.
+# --partial checks for a substring; --regexp uses a regular expression.
+# --stdin reads expected output from standard input.
+# With no arguments, assert_output checks that output is non-empty.
 assert_output() {
   local -i is_mode_partial=0
   local -i is_mode_regexp=0
