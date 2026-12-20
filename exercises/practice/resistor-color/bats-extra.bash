@@ -320,7 +320,8 @@ assert_line() {
     fi
   fi
 }
-
+# Checks the command's output. With no argument, it checks that output is non-empty.
+# Use --partial to match a substring, or --regexp to match a regular expression.
 assert_output() {
   local -i is_mode_partial=0
   local -i is_mode_regexp=0
