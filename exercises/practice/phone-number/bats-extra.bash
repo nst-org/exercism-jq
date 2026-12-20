@@ -62,6 +62,10 @@ batslib_err() {
   } >&2
 }
 
+# Count the lines in the text given as the first argument.
+#   batslib_count_lines "one"          # => 1
+#   batslib_count_lines $'a\nb\nc'     # => 3
+#   batslib_count_lines ""             # => 0
 batslib_count_lines() {
   local -i n_lines=0
   local line
