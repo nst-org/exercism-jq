@@ -12,9 +12,13 @@
 
 jq() {
     local output stderr rc line
+
     stderr=$(mktemp)
-    output=$(command jq "$@" 2> "$stderr")
+    output=$(mktemp)
+
+    command jq "$@" > "$output" 2> "$stderr"
     rc=$?
+
     while IFS= read -r line || [[ -n $line ]]; do
         if [[ $line == '["DEBUG:",'* ]]; then
             echo "# $line" >&3
@@ -22,8 +26,11 @@ jq() {
             echo "$line" >&2
         fi
     done < "$stderr"
-    rm -f "$stderr"
-    echo "$output"
+
+    cat "$output"
+
+    rm -f "$stderr" "$output"
+
     return "$rc"
 }
 
