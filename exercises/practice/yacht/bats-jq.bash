@@ -54,7 +54,7 @@ assert_objects_equal() {
 
 # Assert 2 floating-point values are "close enough".
 #
-#   # are they the same to 2 decimal places?
+#   # are they the same after truncating (not rounding) to 2 decimal places?
 #   assert_float 1.993 1.995        # => true
 #
 #   # are they the same to 3 decimal places?
